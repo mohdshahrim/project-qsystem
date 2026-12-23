@@ -25,6 +25,7 @@
     <p class="margin-0 <?php if($navbar=="pc"){ echo "w3-asphalt";} ?>"><a href="/fragment/pc" class="w3-button display-block">pc</a></p>
     <p class="margin-0 <?php if($navbar=="monitor"){ echo "w3-asphalt";} ?>"><a href="/fragment/monitor" class="w3-button display-block">monitor</a></p>
     <p class="margin-0 <?php if($navbar=="printer"){ echo "w3-asphalt";} ?>"><a href="/fragment/printer" class="w3-button display-block">printer</a></p>
+    <p class="margin-0 <?php if($navbar=="layout"){ echo "w3-asphalt";} ?>"><a href="/fragment/layout" class="w3-button display-block">layout</a></p>
     <p class="margin-0 <?php if($navbar=="staff"){ echo "w3-asphalt";} ?>"><a href="/fragment/staff" class="w3-button display-block">staff</a></p>
     <p class="margin-0 <?php if($navbar=="site"){ echo "w3-asphalt";} ?>"><a href="/fragment/site" class="w3-button display-block">site</a></p>
     <p class="margin-0 <?php if($navbar=="designation"){ echo "w3-asphalt";} ?>"><a href="/fragment/designation" class="w3-button display-block">designation</a></p>

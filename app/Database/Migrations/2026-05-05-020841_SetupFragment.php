@@ -166,6 +166,52 @@ class SetupFragment extends Migration
         $this->forge->addPrimaryKey('id');
         $this->forge->createTable('printer_images', true);
 
+        // LAYOUT
+        $this->forge->addField([
+            'id' => ['type' => 'INTEGER', 'auto_increment' => true,],
+            'site_id' => ['type' => 'INTEGER',],
+            'layout_name' => ['type' => 'TEXT',],
+            'created_at' => ['type' => 'TEXT',],
+            'updated_at' => ['type' => 'TEXT', 'null' => true,],
+            'deleted_at' => ['type' => 'TEXT', 'null' => true,],
+        ]);
+        $this->forge->addPrimaryKey('id');
+        $this->forge->createTable('layout', true);
+
+        // FLOOR
+        $this->forge->addField([
+            'id' => ['type' => 'INTEGER', 'auto_increment' => true,],
+            'site_id' => ['type' => 'INTEGER',],
+            'layout_id' => ['type' => 'INTEGER',],
+            'order' => ['type' => 'INTEGER',],
+            'file_path' => ['type' => 'TEXT', 'null' => true,],
+            'title' => ['type' => 'TEXT', 'null' => true,],
+            'notes' => ['type' => 'TEXT', 'null' => true,],
+            'created_at' => ['type' => 'TEXT',],
+            'updated_at' => ['type' => 'TEXT', 'null' => true,],
+            'deleted_at' => ['type' => 'TEXT', 'null' => true,],
+        ]);
+        $this->forge->addPrimaryKey('id');
+        $this->forge->createTable('floor', true);
+
+        // COORDINATE
+        $this->forge->addField([
+            'id' => ['type' => 'INTEGER', 'auto_increment' => true,],
+            'site_id' => ['type' => 'INTEGER',],
+            'layout_id' => ['type' => 'INTEGER',],
+            'floor_id' => ['type' => 'INTEGER',],
+            //'floor_id' => ['type' => 'INTEGER',],
+            'item_type' => ['type' => 'TEXT', 'null' => true,],
+            'item_id' => ['type' => 'TEXT', 'null' => true,],
+            'x' => ['type' => 'INTEGER',],
+            'y' => ['type' => 'INTEGER',],
+            'created_at' => ['type' => 'TEXT',],
+            'updated_at' => ['type' => 'TEXT', 'null' => true,],
+            'deleted_at' => ['type' => 'TEXT', 'null' => true,],
+        ]);
+        $this->forge->addPrimaryKey('id');
+        $this->forge->createTable('coordinate', true);
+
         CLI::write('fragment migration OK', 'green');
     }
 

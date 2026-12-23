@@ -79,3 +79,9 @@ $routes->get('/fragment/department', 'Fragment::pageDepartment');
 $routes->post('/fragment/department/create', 'Fragment::postDepartmentCreate');
 $routes->post('/fragment/department/update', 'Fragment::postDepartmentUpdate');
 $routes->post('/fragment/department/delete', 'Fragment::postDepartmentDelete');
+
+$routes->get('/fragment/layout', 'FragmentLayout::index');
+$routes->get('/fragment/layout/new', 'FragmentLayout::pageLayoutNew');
+$routes->post('/fragment/layout/create', 'FragmentLayout::postLayoutCreate');
+$routes->get('/fragment/layout/(:num)', 'FragmentLayout::pageLayoutRead/$1');
+$routes->get('/fragment/layout/delete/(:num)', 'FragmentLayout::pageLayoutDelete/$1');
