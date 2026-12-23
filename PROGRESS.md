@@ -10,7 +10,7 @@
 
 - [ ] design setting for app management
 
-- [ ] design IT inventory system
+- [x] design IT inventory system
 
 - [x] redesign home UI to improve development flow and usage experience
 
@@ -89,3 +89,5 @@
 - [ ] add sorting rule for Monitor, Staff (follow PC)
 
 - [x] design app for network monitoring
+
+- [ ] begin fragment-layout design and implementation (the toughest job!)
