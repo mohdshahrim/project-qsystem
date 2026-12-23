@@ -24,7 +24,7 @@
                     <td>Layout name</td>
                     <td>
                         <input type="hidden" name="id" value="<?= $layout['id'] ?>" />
-                        <input type="text" name="hostname" class="w3-input w3-border" value="<?= $layout['layout_name'] ?>"></input>
+                        <input type="text" name="layout_name" class="w3-input w3-border" value="<?= $layout['layout_name'] ?>"></input>
                     </td>
                 </tr>
 

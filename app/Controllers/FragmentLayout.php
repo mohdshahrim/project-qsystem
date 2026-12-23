@@ -110,4 +110,30 @@ class FragmentLayout extends BaseController
             .view('components/message', $message)
             .view('components/footer');
     }
+
+    // only for updating details, not for updating floor
+    public function postLayoutUpdate()
+    {
+        if ($this->request->getMethod() === 'POST' && $this->validate([
+            'id' => 'required',
+        ]))
+        {
+            $layoutModel = new LayoutModel();
+            $id = $this->request->getPost('id');
+
+            $data = [
+                'layout_name' => $this->request->getPost('layout_name'),
+                'site_id' => $this->request->getPost('site_id'),
+            ];
+
+            $session = session();
+            if (!$layoutModel->update($id, $data)) {
+                $session->setFlashdata('message', "Error: failed to update layout");
+            } else {
+                $session->setFlashdata('message', "Success: layout updated");
+            }
+
+            return redirect()->to('/fragment/layout/'.$id);
+        }
+    }
 }
