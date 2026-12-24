@@ -86,3 +86,4 @@ $routes->post('/fragment/layout/create', 'FragmentLayout::postLayoutCreate');
 $routes->get('/fragment/layout/(:num)', 'FragmentLayout::pageLayoutRead/$1');
 $routes->get('/fragment/layout/delete/(:num)', 'FragmentLayout::pageLayoutDelete/$1');
 $routes->post('/fragment/layout/update', 'FragmentLayout::postLayoutUpdate/$1'); // only for updating detail
+$routes->get('/fragment/layout/(:num)/floor', 'FragmentLayout::pageLayoutFloor/$1');

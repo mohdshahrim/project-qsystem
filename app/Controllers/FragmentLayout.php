@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 
 use App\Models\Fragment\SiteModel;
+use App\Models\Fragment\PCModel;
 use App\Models\FragmentLayout\LayoutModel;
 
 class FragmentLayout extends BaseController
@@ -135,5 +136,23 @@ class FragmentLayout extends BaseController
 
             return redirect()->to('/fragment/layout/'.$id);
         }
+    }
+
+    public function pageLayoutFloor($id)
+    {
+        $layoutModel = new LayoutModel();
+        $pcModel = new PCModel();
+        $siteModel = new SiteModel();
+
+        $data = [
+            'layout' => $layoutModel->find($id),
+            'sites' => $siteModel->limit(-1,1)->findAll(),
+            'pcs' => $pcModel->limit(-1,1)->findAll(),
+        ];
+
+        $header = ['navbar'=>"layout",];
+        return view('fragment-layout/header', $header)
+            .view('fragment-layout/layout-floor', $data)
+            .view('components/footer');
     }
 }

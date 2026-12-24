@@ -13,7 +13,7 @@
 
     <br>
 
-    <div class="w3-third">
+    <div>
         <form action="/fragment/layout/update" method="post">
             <table>
                 <colgroup>
@@ -53,7 +53,6 @@
                     </td>
                 </tr>
 
-
                 <tr>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>
@@ -69,7 +68,12 @@
             </table>
         </form>
     </div>
-</div>
 
-<div class="spacer-large">
+    <br>
+
+    <div class="w3-section"></div>
+
+    <div>
+        <a style="text-decoration:none;" class="w3-button w3-blue w3-round" href="/fragment/layout/<?= $layout['id'] ?>/floor">view floor → </a>
+    </div>
 </div>
